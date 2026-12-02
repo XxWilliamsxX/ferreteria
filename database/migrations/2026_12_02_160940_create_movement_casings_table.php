@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('movement_casings', function (Blueprint $table) {
+            $table->id();
+            $table->enum('type', ['inflow', 'outflow']);
+            $table->string('reason');
+            $table->decimal('amount', total: 10, places: 2);
+            $table->date('date');
+
+            $table->foreignId('user_id')->constrained()
+                ->cascadeOnDelete()->cascadeOnUpdate();
+            
+            $table->foreignId('casing_id')->constrained()
+                ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('movement_casings');
+    }
+};
