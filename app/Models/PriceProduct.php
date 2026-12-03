@@ -2,9 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[Fillable(['label', 'quantity_min', 'product_id'])]
 class PriceProduct extends Model
 {
-    //
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(Product::class);
+    }
 }
