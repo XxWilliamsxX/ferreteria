@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        #unidades de media ejm: kg, galon, mm
+        // unidades de media ejm: kg, galon, mm
         Schema::create('unit_measurements', function (Blueprint $table) {
             $table->id();
             $table->string('name', length: 60)->unique();

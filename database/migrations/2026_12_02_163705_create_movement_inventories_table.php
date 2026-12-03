@@ -16,7 +16,7 @@ return new class extends Migration
             $table->enum('type', ['inflow', 'outflow']);
             $table->enum('reason', ['buy', 'sale', 'return_customer', 'return_supplier', 'annulment', 'adjustment', 'other']);
             $table->unsignedInteger('quantity');
-            $table->decimal('cost_price', total: 10, places: 2)->nullable(); #nulo en salidas
+            $table->decimal('cost_price', total: 10, places: 2)->nullable(); // nulo en salidas
             $table->date('date');
 
             $table->foreignId('inventory_id')->constrained()

@@ -17,5 +17,5 @@ class DetailBuy extends Model
     public function buy(): BelongsTo
     {
         return $this->belongsTo(Buy::class);
-    } 
+    }
 }

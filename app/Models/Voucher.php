@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['type', 'status'])]
-class Voucher extends Model //voucher es el tipo
+class Voucher extends Model // voucher es el tipo
 {
     public function sales(): HasMany
     {

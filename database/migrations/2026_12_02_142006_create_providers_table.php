@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('providers', function (Blueprint $table) {
             $table->id();
             $table->string('name', length: 120)->unique();
-            $table->enum('status', ['active', 'inactive'])->default('active'); 
+            $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
         });
     }

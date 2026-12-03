@@ -24,13 +24,13 @@ return new class extends Migration
 
             $table->foreignId('user_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            
+
             $table->foreignId('casing_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
 
             $table->foreignId('customer_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            
+
             $table->foreignId('voucher_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
 

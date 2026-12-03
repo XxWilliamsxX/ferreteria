@@ -16,16 +16,16 @@ return new class extends Migration
             $table->string('code', length: 15)->unique();
             $table->string('name', length: 80)->unique();
             $table->text('description')->nullable();
-            $table->string('measure', length: 80)->unique(); #medida del producto ejm: 1, 2.5, 1/2
+            $table->string('measure', length: 80)->unique(); // medida del producto ejm: 1, 2.5, 1/2
             $table->decimal('selling_price', total: 10, places: 2);
             $table->enum('status', ['active', 'inactive'])->default('active');
 
             $table->foreignId('category_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            
+
             $table->foreignId('brand_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            
+
             $table->foreignId('unit_measurement_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
 

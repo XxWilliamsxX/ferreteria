@@ -18,7 +18,7 @@ return new class extends Migration
 
             $table->foreignId('type_document_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
-            
+
             $table->unique(['number', 'document_numberable_type']);
 
             $table->timestamps();
