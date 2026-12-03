@@ -50,36 +50,57 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         ];
     }
 
+    /**
+     * @return BelongsTo<Role, $this>
+     */
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class);
     }
 
+    /**
+     * @return HasMany<Buy, $this>
+     */
     public function buys(): HasMany
     {
         return $this->hasMany(Buy::class);
     }
 
+    /**
+     * @return HasMany<Casing, $this>
+     */
     public function casings(): HasMany
     {
         return $this->hasMany(Casing::class);
     }
 
+    /**
+     * @return HasMany<MovementCasing, $this>
+     */
     public function movementCasings(): HasMany
     {
         return $this->hasMany(MovementCasing::class);
     }
 
+    /**
+     * @return HasMany<AdjustmentInventory, $this>
+     */
     public function adjustmentInventories(): HasMany
     {
         return $this->hasMany(AdjustmentInventory::class);
     }
 
+    /**
+     * @return HasMany<Sale, $this>
+     */
     public function sales(): HasMany
     {
         return $this->hasMany(Sale::class);
     }
 
+    /**
+     * @return HasMany<MovementInventory, $this>
+     */
     public function movementInventories(): HasMany
     {
         return $this->hasMany(MovementInventory::class);

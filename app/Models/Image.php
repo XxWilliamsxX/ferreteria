@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 #[Fillable(['path'])]
 class Image extends Model
 {
+    /**
+     * @return MorphTo<\Illuminate\Database\Eloquent\Model, $this>
+     */
     public function imageable(): MorphTo
     {
         return $this->morphTo();

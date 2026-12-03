@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 #[Fillable(['prefix', 'number'])]
 class Phone extends Model
 {
+    /**
+     * @return MorphTo<\Illuminate\Database\Eloquent\Model, $this>
+     */
     public function phoneable(): MorphTo
     {
         return $this->morphTo();

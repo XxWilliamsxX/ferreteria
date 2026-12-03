@@ -10,21 +10,33 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 #[Fillable(['type_customer', 'name', 'last_name', 'business_name', 'tax_address'])]
 class Customer extends Model
 {
+    /**
+     * @return MorphMany<Phone, $this>
+     */
     public function phones(): MorphMany
     {
         return $this->morphMany(Phone::class, 'phoneable');
     }
 
+    /**
+     * @return MorphMany<Address, $this>
+     */
     public function addresses(): MorphMany
     {
         return $this->morphMany(Address::class, 'addressable');
     }
 
+    /**
+     * @return MorphMany<DocumentNumber, $this>
+     */
     public function documentNumbers(): MorphMany
     {
         return $this->morphMany(DocumentNumber::class, 'document_numberable');
     }
 
+    /**
+     * @return HasMany<Sale, $this>
+     */
     public function sales(): HasMany
     {
         return $this->hasMany(Sale::class);

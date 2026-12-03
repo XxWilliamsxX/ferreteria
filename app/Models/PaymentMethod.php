@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'status'])]
 class PaymentMethod extends Model
 {
+    /**
+     * @return HasMany<DetailPayment, $this>
+     */
     public function detailPayments(): HasMany
     {
         return $this->hasMany(DetailPayment::class);

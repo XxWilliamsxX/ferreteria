@@ -10,11 +10,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['date', 'reason', 'observation', 'user_id'])]
 class AdjustmentInventory extends Model
 {
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return HasMany<MovementInventory, $this>
+     */
     public function movementInventories(): HasMany
     {
         return $this->hasMany(MovementInventory::class);
