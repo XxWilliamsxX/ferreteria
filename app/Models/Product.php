@@ -2,7 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\Status;
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -11,6 +14,22 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 #[Fillable(['code', 'name', 'description', 'measure', 'selling_price', 'status', 'category_id', 'brand_id', 'unit_measurement_id'])]
 class Product extends Model
 {
+    /** @use HasFactory<ProductFactory> */
+    use HasFactory;
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'selling_price' => 'decimal:2',
+            'status' => Status::class,
+        ];
+    }
+
     /**
      * @return BelongsTo<Category, $this>
      */

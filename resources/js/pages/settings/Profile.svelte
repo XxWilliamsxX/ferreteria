@@ -35,7 +35,7 @@
     <Heading
         variant="small"
         title="Profile"
-        description="Update your name and email address"
+        description="Update your username and email address"
     />
 
     <Form
@@ -45,17 +45,17 @@
     >
         {#snippet children({ errors, processing })}
             <div class="grid gap-2">
-                <Label for="name">Name</Label>
+                <Label for="username">Username</Label>
                 <Input
-                    id="name"
-                    name="name"
+                    id="username"
+                    name="username"
                     class="mt-1 block w-full"
-                    value={user.name}
+                    value={user.username}
                     required
-                    autocomplete="name"
-                    placeholder="Full name"
+                    autocomplete="username"
+                    placeholder="Username"
                 />
-                <InputError class="mt-2" message={errors.name} />
+                <InputError class="mt-2" message={errors.username} />
             </div>
 
             <div class="grid gap-2">
@@ -67,7 +67,7 @@
                     class="mt-1 block w-full"
                     value={user.email}
                     required
-                    autocomplete="username"
+                    autocomplete="email"
                     placeholder="Email address"
                 />
                 <InputError class="mt-2" message={errors.email} />

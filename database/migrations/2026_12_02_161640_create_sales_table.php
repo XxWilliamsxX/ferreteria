@@ -20,19 +20,26 @@ return new class extends Migration
             $table->decimal('total', total: 10, places: 2);
             $table->enum('status', ['active', 'cancelled'])->default('active');
             $table->string('reason_discount')->nullable()->default('Sin descuento');
-            $table->string('path');
+            $table->string('path')->nullable();
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('casing_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('customer_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('voucher_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('user_id');
+            $table->index('casing_id');
+            $table->index('customer_id');
+            $table->index('voucher_id');
+            $table->index('date');
+            $table->index('status');
 
             $table->timestamps();
         });

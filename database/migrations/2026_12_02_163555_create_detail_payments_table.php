@@ -16,10 +16,17 @@ return new class extends Migration
             $table->decimal('amount', total: 10, places: 2);
 
             $table->foreignId('payment_method_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('sale_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->foreignId('movement_casing_id')->nullable()->constrained()
+                ->cascadeOnUpdate()->nullOnDelete();
+
+            $table->unique('movement_casing_id');
+            $table->index('payment_method_id');
+            $table->index('sale_id');
 
             $table->timestamps();
         });

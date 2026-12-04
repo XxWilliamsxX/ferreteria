@@ -19,7 +19,9 @@ return new class extends Migration
             $table->string('location', length: 200)->nullable();
 
             $table->foreignId('product_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('product_id');
 
             $table->timestamps();
         });

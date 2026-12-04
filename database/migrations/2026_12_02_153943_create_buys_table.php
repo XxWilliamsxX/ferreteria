@@ -16,12 +16,19 @@ return new class extends Migration
             $table->string('n_document', length: 25);
             $table->date('date');
             $table->decimal('total', total: 10, places: 2);
+            $table->enum('status', ['pending', 'completed', 'cancelled'])->default('completed');
 
             $table->foreignId('provider_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('user_id');
+            $table->index('date');
+            $table->index('status');
+
+            $table->unique(['provider_id', 'n_document']);
 
             $table->timestamps();
         });

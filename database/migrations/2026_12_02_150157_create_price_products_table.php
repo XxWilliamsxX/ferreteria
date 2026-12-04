@@ -13,12 +13,14 @@ return new class extends Migration
     {
         Schema::create('price_products', function (Blueprint $table) {
             $table->id();
-            $table->string('label', length: 80)->unique(); // (MAYORISTA, DOCENA, etc.)
+            $table->string('label', length: 80); // (MAYORISTA, DOCENA, etc.)
             $table->unsignedInteger('quantity_min');
             $table->decimal('price', total: 10, places: 2);
 
             $table->foreignId('product_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->unique(['product_id', 'label']);
 
             $table->timestamps();
         });

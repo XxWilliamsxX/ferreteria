@@ -18,10 +18,13 @@ return new class extends Migration
             $table->decimal('sub_total', total: 10, places: 2);
 
             $table->foreignId('product_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('buy_id')->constrained()
                 ->cascadeOnDelete()->cascadeOnUpdate();
+
+            $table->index('product_id');
+            $table->index('buy_id');
 
             $table->timestamps();
         });

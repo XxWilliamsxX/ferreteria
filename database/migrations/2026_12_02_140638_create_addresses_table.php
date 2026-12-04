@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name', length: 100);
             $table->string('number', length: 10);
-            $table->string('city', length: 10);
+            $table->string('city', length: 100);
             $table->morphs('addressable');
             $table->timestamps();
         });

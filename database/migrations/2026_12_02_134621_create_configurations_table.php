@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name_store', length: 50)->unique();
             $table->string('color_primary', length: 7);
-            $table->string('color_secundary', length: 7);
+            $table->string('color_secondary', length: 7);
             $table->string('color_primary_dark', length: 7);
-            $table->string('color_secundary_dark', length: 7);
+            $table->string('color_secondary_dark', length: 7);
             $table->timestamps();
         });
     }

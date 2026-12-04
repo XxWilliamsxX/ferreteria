@@ -15,12 +15,16 @@ return new class extends Migration
             $table->id();
             $table->date('opening_date');
             $table->decimal('opening_amount', total: 10, places: 2);
-            $table->date('closing_date');
-            $table->decimal('closing_amount', total: 10, places: 2);
-            $table->enum('status', ['open', 'closed']);
+            $table->date('closing_date')->nullable();
+            $table->decimal('closing_amount', total: 10, places: 2)->nullable();
+            $table->enum('status', ['open', 'closed'])->default('open');
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('user_id');
+            $table->index('status');
+            $table->index('opening_date');
 
             $table->timestamps();
         });

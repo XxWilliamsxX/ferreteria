@@ -20,19 +20,27 @@ return new class extends Migration
             $table->date('date');
 
             $table->foreignId('inventory_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
-            $table->foreignId('adjustment_inventory_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('adjustment_inventory_id')->nullable()->constrained()
+                ->cascadeOnUpdate()->restrictOnDelete();
 
-            $table->foreignId('buy_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('buy_id')->nullable()->constrained()
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
-            $table->foreignId('sale_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('sale_id')->nullable()->constrained()
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('inventory_id');
+            $table->index('adjustment_inventory_id');
+            $table->index('buy_id');
+            $table->index('user_id');
+            $table->index('sale_id');
+            $table->index('date');
+            $table->index('type');
 
             $table->timestamps();
         });

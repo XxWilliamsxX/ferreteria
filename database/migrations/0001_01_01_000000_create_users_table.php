@@ -20,7 +20,10 @@ return new class extends Migration
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->rememberToken();
 
-            $table->foreignId('role_id')->constrained()->onUpdate('cascade')->onDelete('cascade');
+            $table->foreignId('role_id')->constrained()
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('role_id');
 
             $table->timestamps();
         });

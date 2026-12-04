@@ -18,7 +18,10 @@ return new class extends Migration
             $table->text('observation')->nullable();
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('user_id');
+            $table->index('date');
 
             $table->timestamps();
         });

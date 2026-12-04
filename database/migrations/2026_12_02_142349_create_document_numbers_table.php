@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('document_numbers', function (Blueprint $table) {
             $table->id();
-            $table->string('number', length: 20)->unique();
+            $table->string('number', length: 20);
             $table->morphs('document_numberable');
 
             $table->foreignId('type_document_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('type_document_id');
 
             $table->unique(['number', 'document_numberable_type']);
 

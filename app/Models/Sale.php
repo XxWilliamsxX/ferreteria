@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\SaleStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,21 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['serie', 'number', 'date', 'discount', 'total', 'status', 'reason_discount', 'path', 'user_id', 'casing_id', 'customer_id', 'voucher_id'])]
 class Sale extends Model
 {
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date',
+            'discount' => 'decimal:2',
+            'status' => SaleStatus::class,
+            'total' => 'decimal:2',
+        ];
+    }
+
     /**
      * @return BelongsTo<Voucher, $this>
      */

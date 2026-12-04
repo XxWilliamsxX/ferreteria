@@ -14,15 +14,20 @@ return new class extends Migration
         Schema::create('movement_casings', function (Blueprint $table) {
             $table->id();
             $table->enum('type', ['inflow', 'outflow']);
-            $table->string('reason');
+            $table->enum('reason', ['sale', 'purchase', 'expense', 'withdrawal', 'adjustment', 'other']);
             $table->decimal('amount', total: 10, places: 2);
             $table->date('date');
 
             $table->foreignId('user_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
 
             $table->foreignId('casing_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('user_id');
+            $table->index('casing_id');
+            $table->index('date');
+            $table->index('type');
 
             $table->timestamps();
         });

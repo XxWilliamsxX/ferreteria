@@ -23,7 +23,10 @@ return new class extends Migration
                 ->cascadeOnDelete()->cascadeOnUpdate();
 
             $table->foreignId('product_id')->constrained()
-                ->cascadeOnDelete()->cascadeOnUpdate();
+                ->cascadeOnUpdate()->restrictOnDelete();
+
+            $table->index('sale_id');
+            $table->index('product_id');
 
             $table->timestamps();
         });
