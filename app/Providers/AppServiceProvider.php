@@ -54,6 +54,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::before(fn (User $user): ?bool => $user->isAdmin() ? true : null);
 
         Gate::define('manage-users', fn (User $user): bool => $user->isAdmin());
+        Gate::define('manage-configuration', fn (User $user): bool => $user->isAdmin());
     }
 
     /**

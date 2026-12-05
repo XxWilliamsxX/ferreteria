@@ -1,7 +1,7 @@
 <script lang="ts">
     import { Link, page } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
-    import AppLogoIcon from '@/components/AppLogoIcon.svelte';
+    import AppLogoMark from '@/components/AppLogoMark.svelte';
     import { home } from '@/routes';
 
     let {
@@ -28,7 +28,7 @@
             href={home()}
             class="relative z-20 flex items-center text-lg font-medium"
         >
-            <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
+            <AppLogoMark class="mr-2 size-8" />
             {name}
         </Link>
     </div>

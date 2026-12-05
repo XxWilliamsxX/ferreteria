@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Resources\ConfigurationResource;
 use App\Http\Resources\UserResource;
+use App\Services\ConfigurationService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -16,6 +18,8 @@ class HandleInertiaRequests extends Middleware
      * @var string
      */
     protected $rootView = 'app';
+
+    public function __construct(private ConfigurationService $configuration) {}
 
     /**
      * Determines the current asset version.
@@ -36,9 +40,13 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $configuration = $this->configuration->current();
+
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
+            'name' => $configuration->name_store,
+            'configuration' => (new ConfigurationResource($configuration))->resolve(),
+            'theme' => $this->configuration->theme($configuration),
             'auth' => [
                 'user' => $request->user()
                     ? (new UserResource($request->user()->loadMissing('role')))->resolve()

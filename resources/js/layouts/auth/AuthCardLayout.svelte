@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { Link } from '@inertiajs/svelte';
+    import { Link, page } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
-    import AppLogoIcon from '@/components/AppLogoIcon.svelte';
+    import AppLogoMark from '@/components/AppLogoMark.svelte';
     import {
         Card,
         CardContent,
@@ -20,6 +20,8 @@
         description?: string;
         children?: Snippet;
     } = $props();
+
+    const name = $derived(page.props.name);
 </script>
 
 <div
@@ -31,10 +33,9 @@
             class="flex items-center gap-2 self-center font-medium"
         >
             <div class="flex h-9 w-9 items-center justify-center">
-                <AppLogoIcon
-                    class="size-9 fill-current text-black dark:text-white"
-                />
+                <AppLogoMark class="size-9" />
             </div>
+            <span class="text-sm font-semibold">{name}</span>
         </Link>
 
         <div class="flex flex-col gap-6">
