@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Status;
 use App\Models\User;
 use Illuminate\Support\Facades\RateLimiter;
 use Laravel\Fortify\Features;
@@ -49,6 +50,33 @@ test('users can not authenticate with invalid password', function () {
         'email' => $user->email,
         'password' => 'wrong-password',
     ]);
+
+    $this->assertGuest();
+});
+
+test('inactive users can not authenticate', function () {
+    $user = User::factory()->create(['status' => Status::Inactive]);
+
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertSessionHasErrors('email');
+
+    $this->assertGuest();
+});
+
+test('inactive users are logged out on their next request', function () {
+    $user = User::factory()->create(['status' => Status::Active]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk();
+
+    $user->update(['status' => Status::Inactive]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertRedirect(route('login'));
 
     $this->assertGuest();
 });

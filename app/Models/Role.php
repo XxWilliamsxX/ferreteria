@@ -15,6 +15,10 @@ class Role extends Model
     /** @use HasFactory<RoleFactory> */
     use HasFactory;
 
+    public const ADMIN = 'admin';
+
+    public const SELLER = 'seller';
+
     /**
      * Get the attributes that should be cast.
      *

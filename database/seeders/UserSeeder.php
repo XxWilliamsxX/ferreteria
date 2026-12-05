@@ -17,12 +17,13 @@ class UserSeeder extends Seeder
         $adminRole = Role::where('name', 'admin')->firstOrFail();
 
         User::updateOrCreate(
-            ['email' => 'admin@ferreteria.test'],
+            ['email' => 'admin@ferreteria.com'],
             [
                 'username' => 'Administrador',
                 'password' => 'password',
                 'status' => Status::Active,
                 'role_id' => $adminRole->id,
+                'must_change_password' => false,
                 'email_verified_at' => now(),
             ],
         );

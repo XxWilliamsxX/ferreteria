@@ -13,9 +13,11 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        Role::updateOrCreate(
-            ['name' => 'admin'],
-            ['status' => Status::Active],
-        );
+        foreach ([Role::ADMIN, Role::SELLER] as $name) {
+            Role::updateOrCreate(
+                ['name' => $name],
+                ['status' => Status::Active],
+            );
+        }
     }
 }

@@ -23,4 +23,24 @@ class RoleFactory extends Factory
             'status' => Status::Active,
         ];
     }
+
+    /**
+     * Indicate that the role is the administrator role.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'name' => Role::ADMIN,
+        ]);
+    }
+
+    /**
+     * Indicate that the role is the seller role.
+     */
+    public function seller(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'name' => Role::SELLER,
+        ]);
+    }
 }

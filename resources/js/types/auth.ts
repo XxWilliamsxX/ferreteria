@@ -1,8 +1,20 @@
+export type Role = {
+    id: number;
+    name: string;
+};
+
+export type UserStatus = 'active' | 'inactive';
+
 export type User = {
     id: number;
     username: string;
     email: string;
     avatar?: string;
+    status: UserStatus;
+    must_change_password: boolean;
+    can_be_deleted?: boolean;
+    can_toggle_status?: boolean;
+    role?: Role | null;
     two_factor_enabled?: boolean;
     email_verified_at: string | null;
     created_at: string;
@@ -11,7 +23,7 @@ export type User = {
 };
 
 export type Auth = {
-    user: User;
+    user: User | null;
 };
 
 export type Passkey = {
